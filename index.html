@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hành trình hiện diện</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Patrick+Hand&family=Fraunces:wght@600;800;900&display=swap">
+<style>
+/* Layout: lime leaf-print ground, a cream sheet down the middle, olive bands, scalloped pink edges; every week gets its own stitched colour. */
+:root{
+--ground:#d3de8a;--leaf-op:.55;--paper:#fffdf6;--paper2:#f9e6dd;--paper3:#f3f6de;
+--ink:#2a3a24;--soft:#56654d;--head:#2f5a2b;--btn:#2f5a2b;--onbtn:#fffdf6;
+--band:#7fa23a;--onband:#fffdf6;--pink:#f4a9b8;--onpink:#3b2227;--line:#c4d283;
+--pen:#2b3fa3;--grid:#dbe3c3;--water:#79c1dd;--shadow:rgba(47,90,43,.22);--onacc:#23301d;
+--c1:#f29b4b;--c2:#f3d24a;--c3:#f08fa6;--c4:#8cc63f;--c5:#2aa3a3;--c6:#a58be0;--c7:#e5604b;--c8:#5b8fe0;--c9:#e58bd0;--c10:#c99a62;--c11:#58bf9e;
+--fd:'Fraunces',Georgia,serif;--fb:'Be Vietnam Pro',system-ui,sans-serif;--fh:'Patrick Hand','Segoe Print','Comic Sans MS',cursive}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#25341f;--leaf-op:.08;--paper:#1c2819;--paper2:#2c2527;--paper3:#243020;--ink:#eeecdb;--soft:#b6c2a6;--head:#c9de7b;--btn:#c9de7b;--onbtn:#1c2819;--band:#4f7127;--line:#3d5233;--pen:#9fb6ff;--grid:#33452e;--water:#3f86a8;--shadow:rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#25341f;--leaf-op:.08;--paper:#1c2819;--paper2:#2c2527;--paper3:#243020;--ink:#eeecdb;--soft:#b6c2a6;--head:#c9de7b;--btn:#c9de7b;--onbtn:#1c2819;--band:#4f7127;--line:#3d5233;--pen:#9fb6ff;--grid:#33452e;--water:#3f86a8;--shadow:rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.65 var(--fb);padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0;background:var(--leaf-img) 0 0/260px;opacity:var(--leaf-op);pointer-events:none;z-index:0}
+.sheet{position:relative;z-index:1;max-width:1040px;margin:0 auto;background:var(--paper);box-shadow:0 10px 40px var(--shadow);overflow:hidden}
+:focus-visible{outline:3px solid var(--head);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--fd);margin:0;text-wrap:balance;line-height:1.15}
+p{margin:0 0 .8em}
+.announce{background:var(--pink);color:var(--onpink);display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px;font-size:13px;font-family:var(--fh);font-size:17px}
+.announce button{background:none;border:0;font-size:18px;padding:0 8px;color:inherit}
+.lace{height:14px;background:radial-gradient(circle at 50% -3px,var(--ground) 0 8px,transparent 9px) 0 0/18px 14px repeat-x}
+header.top{text-align:center;padding:10px 18px 4px}
+.badge{display:inline-block;background:var(--ground);color:var(--head);border:3px solid var(--head);outline:3px dotted var(--head);outline-offset:3px;border-radius:46% 54% 50% 50%/62% 58% 42% 38%;padding:14px 34px;font-family:var(--fd);font-weight:900;font-size:26px;line-height:1.05;text-transform:uppercase;letter-spacing:.03em}
+.badge small{display:block;font:700 11px var(--fb);letter-spacing:.2em}
+nav.main{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;padding:16px 0 12px}
+nav.main a{color:var(--head);text-decoration:none;border-bottom:2px solid transparent}
+nav.main a:hover{border-color:var(--pink)}
+.banner{position:relative;min-height:340px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tiles{position:absolute;inset:-8px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:var(--onacc);background-color:var(--tc);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.26) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(0,0,0,.09) 0 2px,transparent 2px 7px);border-radius:10px;box-shadow:0 0 0 4px rgba(255,255,255,.5) inset;transition:transform .2s}
+.tile:nth-child(3n+1){transform:rotate(-3deg)}.tile:nth-child(3n+2){transform:rotate(2deg)}
+.tile:hover{transform:scale(1.07) rotate(0)}
+.tile b{font:900 32px var(--fd);line-height:1}.tile span{font:700 11px var(--fb);text-transform:uppercase;letter-spacing:.12em}
+.bcard{position:relative;z-index:2;background:var(--paper2);border:4px solid var(--head);outline:6px solid var(--paper);border-radius:30px;padding:26px 30px;text-align:center;max-width:460px;margin:30px 16px;box-shadow:0 0 0 9px var(--paper)}
+.bcard h1{color:var(--head);font-size:clamp(28px,6vw,40px);font-weight:900;text-transform:uppercase}
+.bcard p{font-size:15px;color:var(--soft);margin:10px 0 16px}
+.btn{display:inline-block;background:var(--btn);color:var(--onbtn);border:2px solid var(--btn);border-radius:999px;padding:8px 24px;font-weight:700;text-decoration:none;font-size:14px}
+.btn.alt{background:transparent;color:var(--head)}
+.btn:hover{filter:brightness(1.1)}
+.band{background:var(--band);color:var(--onband);text-align:center;font:800 24px var(--fd);text-transform:uppercase;letter-spacing:.08em;padding:10px 14px}
+.sec{padding:34px 26px}
+.sec>h2{color:var(--head);font-size:clamp(26px,5vw,36px);font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.lead{color:var(--soft);max-width:62ch;margin:10px 0 22px}
+.hand{font-family:var(--fh);font-size:20px}
+.shortcuts{background:var(--paper2);padding:34px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;text-align:center}
+.shortcuts a{color:var(--head);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--fd);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.shortcuts svg{width:64px;height:64px;transition:transform .25s}.shortcuts a:hover svg{transform:translateY(-4px) rotate(-5deg)}
+.shortcuts small{font:500 13px var(--fb);text-transform:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 4px 14px;scroll-snap-type:x proximity}
+.chip{flex:0 0 auto;scroll-snap-align:start;background:var(--paper3);border:2px solid var(--c,var(--line));border-radius:999px;padding:5px 15px;font-weight:700;font-size:13px}
+.chip[aria-selected="true"]{background:var(--c);color:var(--onacc);box-shadow:3px 3px 0 var(--head)}
+.panel{--acc:var(--c4);border:3px solid var(--acc);border-radius:22px;background:var(--paper);overflow:hidden;margin-bottom:10px}
+.ph{display:flex;align-items:center;gap:14px;background:var(--acc);color:var(--onacc);padding:14px 20px;flex-wrap:wrap}
+.pn{font:900 30px var(--fd);background:var(--paper);color:var(--head);border-radius:50%;min-width:56px;height:56px;display:grid;place-items:center;padding:0 8px;text-align:center;font-size:15px;line-height:1.1}
+.ph h3{font-size:22px;font-weight:800}.ph .sub{margin:2px 0 0;font-size:13px;opacity:.85}
+.ph .date{margin-left:auto;font:400 18px var(--fh)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0}
+.nb{background:var(--paper3);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;padding:18px 20px;font-family:var(--fh);font-size:19px;line-height:22px;color:var(--pen);min-width:0}
+.nb h4,.rf h4{font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.nb ul{margin:0;padding-left:20px;display:grid;gap:11px}.nb li::marker{color:var(--acc)}
+.rf{padding:18px 22px;font-size:15px;min-width:0}
+.wg{border-top:2px dashed var(--acc);padding:22px;background:var(--paper2);display:grid;gap:26px}
+.wg h5{font:800 18px var(--fd);color:var(--head);margin:0 0 4px}.wg .cap{font-size:13px;color:var(--soft);margin:0 0 12px}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700;background:var(--acc);color:var(--onacc)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pill{background:var(--paper);border:2px solid var(--head);border-radius:14px;padding:10px 12px;text-align:left;font-size:14px}
+.pill[aria-pressed="true"],.pill.on{background:var(--btn);color:var(--onbtn)}
+.pill .st{display:block;font-size:11px;font-weight:700;margin-top:2px;opacity:.85}
+.out{background:var(--paper);border-left:6px solid var(--acc);border-radius:10px;padding:12px 16px;margin-top:12px;min-height:3.2em;font-size:15px}
+.jar{width:min(300px,100%);margin:0 auto;border:4px solid var(--head);border-top-width:10px;border-radius:30px 30px 60px 60px;min-height:260px;padding:14px;display:flex;flex-direction:column-reverse;gap:7px;background:var(--paper)}
+.note{background:var(--nc);color:var(--onacc);border-radius:16px;padding:6px 14px;font:400 18px/1.15 var(--fh);animation:drop .5s ease-out}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;background:var(--paper);color:var(--ink);border:2px solid var(--head);border-radius:999px;padding:6px 14px;min-width:0;flex:1 1 180px}
+.ice{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ice button{width:var(--w);border:0;border-radius:10px;padding:8px;font-weight:700;font-size:13px;background:var(--lc);color:var(--onacc);box-shadow:0 0 0 2px var(--paper) inset}
+.ice button[aria-pressed="true"]{outline:3px solid var(--head)}
+.fence{position:relative;height:150px;display:flex;gap:6px}
+.plank{flex:1;background:#b98b5a;border-radius:8px 8px 0 0;position:relative}
+.nail{position:absolute;width:18px;height:18px;border-radius:50%;background:#555;border:2px solid #222;transform:translate(-50%,-50%);padding:0}
+.hole{position:absolute;width:8px;height:8px;border-radius:50%;background:#3b2a18;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(0,0,0,.18)}
+.dots{position:relative;height:150px;border-radius:16px;background:var(--paper);overflow:hidden}
+.th{position:absolute;background:var(--c);color:var(--onacc);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;animation:fl 4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(12px)}}
+.route{position:relative;aspect-ratio:var(--ar);max-width:640px;margin:0 auto}
+.route svg{width:100%;height:100%;display:block}
+.stop{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:3px solid var(--head);background:var(--sc,var(--acc));color:var(--onacc);font:800 14px var(--fd);padding:0}
+.stop[aria-pressed="true"]{box-shadow:0 0 0 5px var(--pink)}
+.stop.rock{border-radius:40% 60% 50% 50%;background:#9a9a90}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.day{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.35}
+.day .dn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--dc);color:var(--onacc);font-weight:800;font-size:12px;margin-right:6px}
+.day ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.day li{display:flex;gap:6px;align-items:flex-start}.day li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;margin-top:6px;background:var(--tg)}
+.dim .day:not(.hit),.day li.off{opacity:.3}
+.bar{display:flex;height:26px;border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;background:var(--tg);transition:flex .3s}
+.letter{background:#fff9e6;color:#3a2f1f;border-radius:6px;padding:16px 20px;font:400 20px/1.3 var(--fh);box-shadow:0 3px 14px var(--shadow)}
+.mirror{width:200px;height:260px;margin:0 auto;border:10px solid #d9b45a;border-radius:50%;background:linear-gradient(135deg,#e9f6fb,#b9dff0);position:relative;overflow:hidden}
+.mirror::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.6) 0 14px,transparent 14px 40px);filter:blur(var(--b,6px))}
+input[type=range]{width:100%;accent-color:var(--head)}
+.breath{width:150px;height:150px;border-radius:50%;margin:10px auto;background:radial-gradient(circle,var(--pink),var(--c3));display:grid;place-items:center;color:var(--onacc);font:800 20px var(--fd);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.35)}
+.fan{width:150px;height:150px;transition:transform 1.4s cubic-bezier(.3,.7,.3,1);cursor:pointer;display:block;margin:0 auto;background:none;border:0}
+.seg{display:inline-flex;border:2px solid var(--head);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:7px 18px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--onbtn)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--paper2);border-radius:20px;padding:20px;border:3px solid var(--cc,var(--line))}
+.card h3{font-size:20px;color:var(--head);margin-bottom:8px}
+.card ul{margin:0;padding-left:20px;font-size:15px}
+.flip{width:100%;text-align:left;background:var(--cc);color:var(--onacc);border:0;border-radius:20px;padding:20px;min-height:170px;display:block;font-size:15px}
+.flip h3{font-size:19px;margin-bottom:8px}.flip svg{width:36px;height:36px;margin-bottom:6px}
+.hearts{display:flex;gap:6px;color:var(--c3)}.hearts svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3}.hearts svg.f{fill:currentColor}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0}.chk input{margin-top:5px;width:20px;height:20px;accent-color:var(--head)}
+details{background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;border:2px solid var(--line)}summary{font-weight:700;cursor:pointer}
+footer{background:var(--paper2);text-align:center;padding:34px 20px;color:var(--soft);font-size:14px}
+.wave{height:22px;background:radial-gradient(circle at 50% 100%,var(--pink) 0 7px,transparent 8px) 0 0/18px 12px repeat-x}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.tiles{position:static;grid-template-columns:repeat(4,1fr);order:2;padding:10px}.banner{flex-direction:column;align-items:stretch}.tile{min-height:64px}.sec{padding:26px 16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sheet{overflow:clip}
+.stickynav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:3px solid var(--line);padding:8px 16px;display:flex;gap:12px;align-items:center}
+.tocrow{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;padding:2px 2px 4px}
+.stickynav .seg{flex:0 0 auto}.stickynav .seg button{padding:5px 12px}
+.stickynav a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--paper3);border:2px solid var(--c,var(--line));border-radius:999px;padding:3px 13px;font-weight:700;font-size:13px}
+.stickynav a.on{background:var(--c,var(--btn));color:var(--onacc);box-shadow:2px 2px 0 var(--head)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.tools .lbl{font:700 13px var(--fb);color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.gal{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:26px 22px}
+figure.pg{margin:0;background:var(--c);padding:12px 12px 12px;border-radius:18px;box-shadow:5px 5px 0 var(--head);transform:rotate(var(--r,0deg));transition:transform .2s;position:relative;min-width:0}
+figure.pg:hover,figure.pg:focus-within{transform:rotate(0) translateY(-4px)}
+figure.pg::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--pink);opacity:.92;border-radius:3px;z-index:2}
+figure.pg>button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px}
+figure.pg img{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+figure.pg figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:9px;color:var(--onacc);font:400 19px/1.1 var(--fh)}
+figure.pg figcaption small{font:700 11px var(--fb);letter-spacing:.1em;text-transform:uppercase;align-self:center}
+.gal.hide figure.pg:not(.show){display:none}
+.sub-lbl{font:800 20px var(--fd);color:var(--head);margin:6px 0 0}
+.txt h4{font:800 18px var(--fd);color:var(--head);margin:0 0 8px}
+.txt p,.txt li{font-size:16px}
+.txt ul,.txt ol{margin:0 0 12px;padding-left:22px}
+.txt ol>li{margin-bottom:4px}
+.txt ul.in{margin:4px 0 8px}
+.txt .ask{font:800 19px/1.3 var(--fd);color:var(--head);background:var(--paper);border-left:6px solid var(--acc);border-radius:10px;padding:10px 14px;margin:0}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(20,28,16,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+#lb[hidden]{display:none}
+#lb img{max-width:min(96vw,1100px);max-height:86vh;width:auto;height:auto;border-radius:6px;background:#fff}
+#lb .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fffdf6;font:400 18px var(--fh)}
+#lb button{position:absolute;background:var(--paper);color:var(--head);border:3px solid var(--head);border-radius:999px;width:46px;height:46px;font-size:22px;font-weight:800;line-height:1}
+#lb .x{top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px))}
+#lb .pv{left:max(10px,env(safe-area-inset-left,0px));top:50%}
+#lb .nx{right:max(10px,env(safe-area-inset-right,0px));top:50%}
+.cover{text-align:center;padding:30px 22px 10px}
+.cover img.logo{width:min(200px,55%);height:auto;display:block;margin:0 auto}
+.cover .uni{font:800 15px var(--fd);letter-spacing:.04em;color:var(--head);margin:16px 0 20px}
+.cover .ttl{font:900 clamp(26px,5.5vw,42px) var(--fd);color:var(--head);text-transform:uppercase;line-height:1.1}
+.cover .ttl2{font:800 clamp(16px,3vw,22px) var(--fd);color:var(--soft);margin:10px 0 22px}
+.info{display:inline-grid;grid-template-columns:auto auto;gap:6px 14px;text-align:left;background:var(--paper2);border:3px solid var(--head);border-radius:20px;padding:16px 24px}
+.info b{color:var(--head)}
+.read{max-width:760px;margin:0 auto;padding:10px 22px 30px;font-size:var(--fs,17px);line-height:1.75}
+.read h2{font:900 clamp(22px,4.5vw,30px) var(--fd);color:var(--onband);background:var(--band);margin:40px -22px 18px;padding:12px 22px;text-transform:uppercase;letter-spacing:.03em}
+.read h3{font:800 clamp(18px,3.5vw,22px) var(--fd);color:var(--head);margin:26px 0 10px}
+.read h4{font:800 clamp(17px,3vw,20px)/1.3 var(--fd);color:var(--onacc);background:var(--c);display:inline-block;border-radius:14px;padding:6px 16px;margin:0 0 14px;box-shadow:3px 3px 0 var(--head)}
+.read section{margin:30px 0;padding-left:16px;border-left:6px solid var(--c,var(--line));scroll-margin-top:70px}
+.read p{margin:0 0 .9em;text-indent:1.6em}
+.read ul{margin:0 0 1em;padding-left:2.2em}
+.read li{margin-bottom:.3em}
+.read h2,.read h3{scroll-margin-top:70px}
+.read .pl{text-indent:0}
+.prog{position:fixed;left:0;top:0;height:5px;width:0;background:var(--c3);z-index:60}
+@media (max-width:760px){.gal{--cols:1!important}.read h2{margin-inline:-22px}}
+@media (min-width:761px) and (max-width:900px){.gal{--cols:2!important}}
+.view[hidden]{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tabs a{text-decoration:none;color:var(--head);font:800 14px var(--fd);border:3px solid var(--head);border-radius:999px;padding:8px 20px;background:var(--paper)}
+.tabs a[aria-current="page"]{background:var(--btn);color:var(--onbtn);box-shadow:3px 3px 0 var(--pink)}
+.home{padding:34px 22px 44px;display:grid;gap:24px}
+.home h1{font:900 clamp(30px,6vw,48px) var(--fd);color:var(--head);text-align:center;text-transform:uppercase;line-height:1.1}
+.home .intro{text-align:center;color:var(--soft);max-width:60ch;margin:0 auto}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.bigc{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--onacc);background:var(--c);border-radius:26px;padding:24px;box-shadow:6px 6px 0 var(--head);transition:transform .2s;min-width:0}
+.bigc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.bigc .k{font:800 12px var(--fb);letter-spacing:.16em;text-transform:uppercase}
+.bigc h2{font:900 clamp(22px,4vw,30px) var(--fd);text-transform:uppercase;line-height:1.1}
+.bigc p{margin:0}
+.bigc .go{align-self:flex-start;background:var(--paper);color:var(--head);border-radius:999px;padding:6px 18px;font-weight:700;font-size:14px}
+.thumbs{display:flex;gap:8px;margin:6px 0}
+.thumbs img{width:calc(33% - 6px);height:auto;border:4px solid var(--paper);border-radius:6px;transform:rotate(var(--r));background:#fff}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.tg span{background:var(--paper);color:var(--head);border-radius:999px;padding:3px 14px;font-weight:700;font-size:13px}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog" style="display:none"></div><div class="sheet" id="top"><div class="announce"><span>Hà Diệu Anh · Trí tuệ cảm xúc và giao tiếp xã hội · FLF1050-5</span></div><div class="lace" aria-hidden="true"></div>
+<header class="top"><div class="badge">Diệu Anh<small>Trí tuệ cảm xúc</small></div>
+<nav class="tabs" id="tabs" aria-label="Các phần" style="padding:16px 0 12px"><a href="#" data-view="0">Trang chủ</a><a href="#phan-1" data-view="1">Phần 1 · Nhật ký hiện diện</a><a href="#phan-2" data-view="2">Phần 2 · Chiêm nghiệm cuối khóa</a></nav></header>
+<main><div class="view" id="v0"><div class="home"><h1>Hành trình hiện diện</h1><p class="intro">Học phần Trí tuệ cảm xúc và giao tiếp xã hội, mười tuần nhìn lại chính mình. Hà Diệu Anh, lớp FLF1050-5.</p>
+<div class="big"><a class="bigc" href="#phan-1" data-view="1" style="--c:var(--c2)"><span class="k">Phần 1</span><h2>Nhật ký hành trình hiện diện</h2><div class="thumbs" aria-hidden="true"><img src="img/nk-02.jpg" alt="Trang sổ" style="--r:-3deg" loading="lazy"><img src="img/nk-05.jpg" alt="Trang sổ" style="--r:2deg" loading="lazy"><img src="img/nk-09.jpg" alt="Trang sổ" style="--r:-1.5deg" loading="lazy"></div><p>Ảnh chụp nguyên bản các trang sổ và bài tập thực hành, chiêm nghiệm hàng tuần.</p><span class="go">Mở Phần 1</span></a>
+<a class="bigc" href="#phan-2" data-view="2" style="--c:var(--c3)"><span class="k">Phần 2</span><h2>Chiêm nghiệm cuối khóa</h2><p>Toàn văn báo cáo chiêm nghiệm của người học sau khóa học: tổng quan, từng buổi học, kế hoạch phát triển và lời cảm ơn.</p><div class="tg" aria-hidden="true"><span>Phần I</span><span>11 hoạt động</span><span>Phần II</span><span>Phần III</span></div><span class="go">Mở Phần 2</span></a></div></div></div><div class="view" id="v1" hidden><section class="banner"><div class="tiles"><a class="tile" href="#bt-1" data-week="1" style="--tc:var(--c2)"><span>Tuần</span><b>1</b></a><a class="tile" href="#nk" data-week="2" style="--tc:var(--c3)"><span>Tuần</span><b>2</b></a><a class="tile" href="#nk" data-week="3" style="--tc:var(--c4)"><span>Tuần</span><b>3</b></a><a class="tile" href="#nk" data-week="4" style="--tc:var(--c5)"><span>Tuần</span><b>4</b></a><a class="tile" href="#nk" data-week="5" style="--tc:var(--c6)"><span>Tuần</span><b>5</b></a><a class="tile" href="#nk" data-week="6" style="--tc:var(--c7)"><span>Tuần</span><b>6</b></a><a class="tile" href="#nk" data-week="7" style="--tc:var(--c8)"><span>Tuần</span><b>7</b></a><a class="tile" href="#nk" data-week="8" style="--tc:var(--c9)"><span>Tuần</span><b>8</b></a><a class="tile" href="#nk" data-week="9" style="--tc:var(--c10)"><span>Tuần</span><b>9</b></a><a class="tile" href="#nk" data-week="10" style="--tc:var(--c11)"><span>Tuần</span><b>10</b></a></div><div class="bcard"><h1>Trang sổ gốc</h1><p>Toàn bộ ảnh chụp từ sổ của mình, giữ nguyên như trong file PDF. Chạm vào một trang để phóng to.</p><a class="btn" href="#nk">Xem nhật ký</a></div></section>
+<div class="band">Phần 1</div>
+<section class="sec" id="nk"><h2>Nhật ký hành trình hiện diện</h2>
+<p class="lead">Mười trang sổ ghi tay trong các buổi học. Lọc theo tuần hoặc đổi số cột hiển thị.</p>
+<div class="tools"><span class="lbl">Tuần</span><div class="chips" id="fch" role="tablist" aria-label="Lọc theo tuần" style="padding:0"><button class="chip" role="tab" aria-selected="true" data-f="all" style="--c:var(--c4)">Tất cả</button><button class="chip" role="tab" aria-selected="false" data-f="2" style="--c:var(--c3)">Tuần 2</button><button class="chip" role="tab" aria-selected="false" data-f="3" style="--c:var(--c4)">Tuần 3</button><button class="chip" role="tab" aria-selected="false" data-f="4" style="--c:var(--c5)">Tuần 4</button><button class="chip" role="tab" aria-selected="false" data-f="5" style="--c:var(--c6)">Tuần 5</button><button class="chip" role="tab" aria-selected="false" data-f="6" style="--c:var(--c7)">Tuần 6</button><button class="chip" role="tab" aria-selected="false" data-f="7" style="--c:var(--c8)">Tuần 7</button><button class="chip" role="tab" aria-selected="false" data-f="8" style="--c:var(--c9)">Tuần 8</button><button class="chip" role="tab" aria-selected="false" data-f="9" style="--c:var(--c10)">Tuần 9</button><button class="chip" role="tab" aria-selected="false" data-f="10" style="--c:var(--c11)">Tuần 10</button></div></div>
+<div class="tools"><span class="lbl">Số cột</span><div class="seg" id="cols"><button aria-pressed="false" data-c="1">1</button><button aria-pressed="false" data-c="2">2</button><button aria-pressed="true" data-c="3">3</button></div></div>
+<div class="gal" id="nkg"><figure class="pg" style="--c:var(--c2);--r:1.2deg" data-w="2"><button type="button" class="zoom" aria-label="Phóng to: Trang 1"><img src="img/nk-01.jpg" alt="Trang 1" loading="lazy"></button><figcaption><span>Trang 1</span><small>Tuần 2</small></figcaption></figure><figure class="pg" style="--c:var(--c3);--r:-0.8deg" data-w="2"><button type="button" class="zoom" aria-label="Phóng to: Trang 2"><img src="img/nk-02.jpg" alt="Trang 2" loading="lazy"></button><figcaption><span>Trang 2</span><small>Tuần 2</small></figcaption></figure><figure class="pg" style="--c:var(--c5);--r:1.8deg" data-w="3"><button type="button" class="zoom" aria-label="Phóng to: Trang 3"><img src="img/nk-03.jpg" alt="Trang 3" loading="lazy"></button><figcaption><span>Trang 3</span><small>Tuần 3</small></figcaption></figure><figure class="pg" style="--c:var(--c1);--r:-1.2deg" data-w="4"><button type="button" class="zoom" aria-label="Phóng to: Trang 4"><img src="img/nk-04.jpg" alt="Trang 4" loading="lazy"></button><figcaption><span>Trang 4</span><small>Tuần 4</small></figcaption></figure><figure class="pg" style="--c:var(--c4);--r:0.9deg" data-w="5"><button type="button" class="zoom" aria-label="Phóng to: Trang 5"><img src="img/nk-05.jpg" alt="Trang 5" loading="lazy"></button><figcaption><span>Trang 5</span><small>Tuần 5</small></figcaption></figure><figure class="pg" style="--c:var(--c6);--r:-1.6deg" data-w="6"><button type="button" class="zoom" aria-label="Phóng to: Trang 6"><img src="img/nk-06.jpg" alt="Trang 6" loading="lazy"></button><figcaption><span>Trang 6</span><small>Tuần 6</small></figcaption></figure><figure class="pg" style="--c:var(--c9);--r:1.2deg" data-w="7"><button type="button" class="zoom" aria-label="Phóng to: Trang 7"><img src="img/nk-07.jpg" alt="Trang 7" loading="lazy"></button><figcaption><span>Trang 7</span><small>Tuần 7</small></figcaption></figure><figure class="pg" style="--c:var(--c8);--r:-0.8deg" data-w="8"><button type="button" class="zoom" aria-label="Phóng to: Trang 8"><img src="img/nk-08.jpg" alt="Trang 8" loading="lazy"></button><figcaption><span>Trang 8</span><small>Tuần 8</small></figcaption></figure><figure class="pg" style="--c:var(--c10);--r:1.8deg" data-w="9"><button type="button" class="zoom" aria-label="Phóng to: Trang 9"><img src="img/nk-09.jpg" alt="Trang 9" loading="lazy"></button><figcaption><span>Trang 9</span><small>Tuần 9 và Tuần 10</small></figcaption></figure><figure class="pg" style="--c:var(--c7);--r:-1.2deg" data-w="10"><button type="button" class="zoom" aria-label="Phóng to: Trang 10"><img src="img/nk-10.jpg" alt="Trang 10" loading="lazy"></button><figcaption><span>Trang 10</span><small>Tuần 10</small></figcaption></figure></div></section>
+<div class="wave" aria-hidden="true"></div>
+<section class="sec" id="bt"><h2>Bài tập thực hành/chiêm nghiệm hàng tuần</h2>
+<p class="lead">Bài tập làm ngoài lớp, theo thứ tự trong file PDF.</p>
+<div style="display:grid;gap:22px"><div class="panel" id="bt-1" style="--acc:var(--c2)"><div class="ph"><div class="pn">1</div><div><h3>Tuần 1</h3></div></div><div class="wg"><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c2);--r:1.2deg"><button type="button" class="zoom" aria-label="Phóng to: Trang sổ"><img src="img/bt-01.jpg" alt="Trang sổ" loading="lazy"></button><figcaption><span>Trang sổ</span><small>Tuần 1</small></figcaption></figure></div></div></div><div class="panel" id="bt-2" style="--acc:var(--c3)"><div class="ph"><div class="pn">2</div><div><h3>Tuần 2</h3></div></div><div class="wg"><div class="txt"><h4>Các hoạt động self-care đã thực hiện:</h4>
+<ol><li>Physical self-care:<ul class="in"><li>Dậy sớm trước 9h</li><li>Giãn cơ nhẹ</li><li>Thiền ngắn</li></ul></li><li>Emotional self-care:<ul class="in"><li>Viết nhật ký biết ơn</li><li>Xem bộ phim yêu thích (Hospital Playlist)</li></ul></li><li>Financial self-care:<ul class="in"><li>Lập sổ chi tiêu để quản lý dòng tiền ra vào</li></ul></li></ol>
+<h4>Chiêm nghiệm về thực hành self-care:</h4>
+<p>Nhìn lại những hoạt động self-care mình đã thực hiện trong thời gian qua, mình nhận ra rằng chăm sóc bản thân không cần phải là những điều gì to tát, mà đôi khi chỉ là những thói quen nhỏ được lặp lại đều đặn mỗi ngày.</p>
+<p>Về thể chất, việc dậy sớm trước 9h, giãn cơ nhẹ và thiền ngắn tuy đơn giản nhưng lại là nền tảng cho cả một ngày. Mình nhận thấy khi cơ thể được "khởi động" nhẹ nhàng thay vì vội vã lao vào công việc, tâm trí cũng tỉnh táo và bình tĩnh hơn. Thiền ngắn giúp mình có một khoảng lặng để quan sát suy nghĩ, thay vì để chúng cuốn mình đi ngay từ sáng sớm.</p>
+<p>Về cảm xúc, viết nhật ký biết ơn là hoạt động mình thấy có tác động rõ rệt nhất. Việc dừng lại để nghĩ về những điều tốt đẹp, dù nhỏ bé, giúp mình chuyển góc nhìn từ "thiếu thốn" sang "đủ đầy". Còn xem Hospital Playlist lại là một hình thức nghỉ ngơi cảm xúc theo cách rất riêng. Không chỉ giải trí, mà bộ phim còn mang lại cảm giác ấm áp, tình người, giúp mình được nạp lại sự lạc quan và niềm tin vào những điều tử tế trong cuộc sống.</p>
+<p>Về tài chính, việc lập sổ chi tiêu ban đầu có thể không được xem là self-care theo nghĩa thông thường, nhưng mình nhận ra sự an tâm khi kiểm soát được dòng tiền cũng là một dạng chăm sóc bản thân: giảm bớt lo âu, tránh những quyết định bốc đồng, và tạo cảm giác chủ động với cuộc sống của chính mình.</p>
+<h4>Điều mình rút ra:</h4>
+<p>Self-care không phải là những khoảnh khắc thưởng cho bản thân mang tính bộc phát, mà là sự chăm sóc có chủ đích, trải đều trên nhiều khía cạnh: thân thể, cảm xúc và cả sự ổn định về vật chất. Khi ba mảnh ghép này được chăm sóc song song, mình cảm thấy cân bằng hơn hẳn so với việc chỉ tập trung vào một khía cạnh duy nhất.</p>
+<p>Trong thời gian tới, mình muốn duy trì tính đều đặn của những thói quen này, đồng thời tự hỏi: hoạt động nào mang lại cảm giác phục hồi thật sự, và hoạt động nào chỉ đang là thói quen mà chưa thực sự chạm đến nhu cầu sâu bên trong?</p></div><div><p class="sub-lbl">Nhật ký biết ơn:</p><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c3);--r:-0.8deg"><button type="button" class="zoom" aria-label="Phóng to: Nhật ký biết ơn"><img src="img/bt-02.jpg" alt="Nhật ký biết ơn" loading="lazy"></button><figcaption><span>Nhật ký biết ơn</span><small>Tuần 2</small></figcaption></figure></div></div></div></div><div class="panel" id="bt-3" style="--acc:var(--c5)"><div class="ph"><div class="pn">3</div><div><h3>TUẦN 3</h3></div></div><div class="wg"><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c5);--r:1.8deg"><button type="button" class="zoom" aria-label="Phóng to: Trang sổ"><img src="img/bt-02.jpg" alt="Trang sổ" loading="lazy"></button><figcaption><span>Trang sổ</span><small>Tuần 3</small></figcaption></figure></div></div></div><div class="panel" id="bt-4" style="--acc:var(--c1)"><div class="ph"><div class="pn">4</div><div><h3>Tuần 4</h3></div></div><div class="wg"><p class="ask" style="font:800 19px/1.3 var(--fd);color:var(--head);margin:0">1. Module 1 khơi được những nguồn yêu thương nào trong em cho chính bản thân mình?</p><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c1);--r:-1.2deg"><button type="button" class="zoom" aria-label="Phóng to: Câu 1"><img src="img/bt-03.jpg" alt="Câu 1" loading="lazy"></button><figcaption><span>Câu 1</span><small>Tuần 4</small></figcaption></figure></div><p class="ask" style="font:800 19px/1.3 var(--fd);color:var(--head);margin:0">2. Em có dự định gì cho việc chăm sóc thân tâm của mình?</p><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c2);--r:0.9deg"><button type="button" class="zoom" aria-label="Phóng to: Câu 2"><img src="img/bt-04.jpg" alt="Câu 2" loading="lazy"></button><figcaption><span>Câu 2</span><small>Tuần 4</small></figcaption></figure></div></div></div><div class="panel" id="bt-5" style="--acc:var(--c4)"><div class="ph"><div class="pn">5</div><div><h3>TUẦN 5</h3></div></div><div class="wg"><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c4);--r:-1.6deg"><button type="button" class="zoom" aria-label="Phóng to: Trang sổ"><img src="img/bt-05.jpg" alt="Trang sổ" loading="lazy"></button><figcaption><span>Trang sổ</span><small>Tuần 5</small></figcaption></figure></div><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c6);--r:1.2deg"><button type="button" class="zoom" aria-label="Phóng to: Trang kế tiếp"><img src="img/bt-06.jpg" alt="Trang kế tiếp" loading="lazy"></button><figcaption><span>Trang kế tiếp</span><small>Tuần 5</small></figcaption></figure></div></div></div><div class="panel" id="bt-6" style="--acc:var(--c6)"><div class="ph"><div class="pn">6</div><div><h3>TUẦN 6</h3></div></div><div class="wg"><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c6);--r:-0.8deg"><button type="button" class="zoom" aria-label="Phóng to: Trang sổ"><img src="img/bt-07.jpg" alt="Trang sổ" loading="lazy"></button><figcaption><span>Trang sổ</span><small>Tuần 6</small></figcaption></figure></div></div></div><div class="panel" id="bt-7" style="--acc:var(--c9)"><div class="ph"><div class="pn">7</div><div><h3>TUẦN 7</h3></div></div><div class="wg"><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c9);--r:1.8deg"><button type="button" class="zoom" aria-label="Phóng to: Trang sổ"><img src="img/bt-08.jpg" alt="Trang sổ" loading="lazy"></button><figcaption><span>Trang sổ</span><small>Tuần 7</small></figcaption></figure></div></div></div><div class="panel" id="bt-9" style="--acc:var(--c10)"><div class="ph"><div class="pn">9</div><div><h3>TUẦN 9</h3></div></div><div class="wg"><div class="gal" style="--cols:1;max-width:560px;margin-inline:auto;width:100%"><figure class="pg" style="--c:var(--c10);--r:-1.2deg"><button type="button" class="zoom" aria-label="Phóng to: Trang sổ"><img src="img/bt-09.jpg" alt="Trang sổ" loading="lazy"></button><figcaption><span>Trang sổ</span><small>Tuần 9</small></figcaption></figure></div></div></div></div></section>
+</div><div class="view" id="v2" hidden><header class="cover"><img class="logo" src="ulis.png" alt="Logo Trường Đại học Ngoại ngữ"><div class="uni">TRƯỜNG ĐẠI HỌC NGOẠI NGỮ - ĐẠI HỌC QUỐC GIA HÀ NỘI</div>
+<div class="ttl">BÁO CÁO CHIÊM NGHIỆM CUỐI KHÓA</div><div class="ttl2">HỌC PHẦN TRÍ TUỆ CẢM XÚC VÀ GIAO TIẾP XÃ HỘI</div>
+<div class="info"><b>Họ và tên:</b><span>Hà Diệu Anh</span><b>MSSV:</b><span>25040006</span><b>Khoa:</b><span>NN&amp;VH Anh</span><b>Giảng viên:</b><span>Nguyễn Thị Chi</span><b>Mã lớp học phần:</b><span>FLF1050 - 5</span></div>
+<p class="hand" style="margin-top:22px"><i>Hà Nội, ngày 01 tháng 12 năm 2026</i></p><p><a class="btn alt" href="#phan-1" data-view="1" id="to1">Sang Phần 1: trang sổ gốc</a></p></header>
+<div class="lace" aria-hidden="true"></div>
+<nav class="stickynav" aria-label="Mục lục"><div class="tocrow"><a href="#p1" style="--c:var(--c4)">Phần I</a><a href="#w1" style="--c:var(--c1)">Tuần 1</a><a href="#w2" style="--c:var(--c2)">Tuần 2</a><a href="#w3" style="--c:var(--c3)">Tuần 3</a><a href="#w4" style="--c:var(--c4)">Tuần 4</a><a href="#w5" style="--c:var(--c5)">Tuần 5</a><a href="#w6" style="--c:var(--c6)">Tuần 6</a><a href="#w7" style="--c:var(--c7)">Tuần 7</a><a href="#w8" style="--c:var(--c8)">Tuần 8</a><a href="#w9" style="--c:var(--c9)">Tuần 9</a><a href="#w10" style="--c:var(--c10)">Tuần 10</a><a href="#w11" style="--c:var(--c11)">Calm Cafe</a><a href="#p15" style="--c:var(--c4)">Phần II</a><a href="#p16" style="--c:var(--c4)">Phần III</a></div><span class="seg" id="fs" role="group" aria-label="Cỡ chữ"><button aria-pressed="false" data-s="15">A−</button><button aria-pressed="true" data-s="17">A</button><button aria-pressed="false" data-s="20">A+</button></span></nav>
+<article class="read" id="read"><h2 id="p1">PHẦN I: TỔNG QUAN MÔN HỌC</h2>
+<h3 id="p2">1. Cảm nhận chung về kiến thức môn học mang lại</h3>
+<p>Trước khi học bộ môn <i>Trí tuệ cảm xúc và giao tiếp xã hội</i>, em nghĩ bản thân không phù hợp với môn học vì tính cách em có phần thực tế và sống lý trí nhiều hơn là tình cảm. Tuy nhiên, sau khóa học, những kiến thức thú vị về cảm xúc và những lý thuyết về giao tiếp giữa người với người đã giúp em nhận ra rằng bất cứ ai cũng có thể trở nên phù hợp với môn học này. Em đã từng là một người khá chật vật với việc biểu lộ cảm xúc của chính mình và thấu hiểu mọi người xung quanh vì không biết nên phản ứng như nào cho phù hợp. Nhưng bây giờ nhìn lại, em thấy bản thân đã thay đổi theo một cách tích cực hơn. Em đã có thể làm chủ được cơn giận của mình, tránh những phản ứng nhất thời, thái quá mà có thể sẽ gây tổn thương đến những người xung quanh. Đồng thời, em thấy bản thân mình còn phải tiếp tục cố gắng để rèn luyện kỹ năng giao tiếp nhờ vận dụng những kiến thức đã được học.</p>
+<p>Điều khiến em cảm thấy ấn tượng nhất về khóa học chính là những cơ hội được nhìn lại cảm xúc của mình, những điều xung quanh mình và cảm thấy biết ơn về những điều ấy. Những thứ em cho rằng là nhỏ bé, không quá quan trọng thực ra lại chứa đựng những ý nghĩa to lớn, gắn với những kỷ niệm cả vui lẫn buồn.</p>
+<p>Tuy nhiên, em nghĩ rằng khóa học vẫn có một hạn chế, đó chính là tính ứng dụng chưa cao. Hầu hết các lý thuyết được đưa ra rất khó áp dụng trong cuộc sống, và những khái niệm có phần trừu tượng đôi khi khiến em cảm thấy bối rối. Nếu có thể khắc phục được hạn chế này, em nghĩ khóa học sẽ trở nên rất bổ ích và là một công cụ hỗ trợ tinh thần cho các sinh viên ULIS.</p>
+<h3 id="p3">2. Những hoạt động chiêm nghiệm trong môn học</h3>
+<section id="w1" style="--c:var(--c1)"><h4>2.1. Tuần 1: Khơi nguồn yêu thương: Lý thuyết cốt lõi về trí tuệ cảm xúc</h4>
+<p>Vì chưa có duyên đăng ký được học phần nên em đã bỏ lỡ buổi học đầu tiên. Thế nhưng sau khi trao đổi, nói chuyện với các bạn cùng lớp tại buổi học thứ hai, em biết được rằng hôm ấy lớp đã được giới thiệu về môn Trí tuệ cảm xúc và giao tiếp xã hội. Trí tuệ cảm xúc là khả năng, cảm giác, cảm xúc của mình cũng như người khác, phân biệt chúng và sử dụng thông tin dẫn dắt tư duy và hành động chính mình. Gắn với môn học này còn có “Thuyết đa trí tuệ” bao gồm 8 trí thông minh của Howard Gardner. Khi tìm hiểu về thuyết này, em nhận thấy bản thân mình đã có trí thông minh Nội tâm và trí thông minh Âm nhạc. Em cảm thấy đây là một lý thuyết rất thú vị giúp em thấu hiểu bản thân hơn.</p>
+</section><section id="w2" style="--c:var(--c2)"><h4>2.2. Tuần 2: Hiểu mình để thương mình: Lý thuyết cốt lõi về trân quý bản thân</h4>
+<p>Buổi học hôm nay được thực hành vẽ chiếc bình năng lượng của chính mình. Hoạt động này đã giúp em nhớ lại những điều khiến mình cảm thấy biết ơn. Chiếc bình của em bao gồm những điều nho nhỏ như: cơm căn tin có món sườn; được gọi điện cho mẹ và em gái; đăng kí được lớp cảm thụ nghệ thuật hình thể; học từ vựng tiếng Hàn. Em đã ngồi cạnh một chị khóa QH24 và chia sẻ với chị ấy về chiếc bình năng lượng của mình và cũng được nghe chị chia sẻ. Chị vẽ rất đẹp và cũng là một người rất dễ bắt chuyện khiến em rất thoải mái. Tiếp sau đó, em được biết về “self-awareness” (tự nhận thức), trong đó bao gồm: emotion, accurate self-assessment và self-confidence. Sau khái niệm này, em lại tiếp tục được trao đổi với chị cùng bàn và thế mạnh và điểm yếu của bản thân. Khi viết về thế mạnh, em nghĩ ra được khá ít, có lẽ chỉ bao gồm thế mạnh học ngoại ngữ và tinh thần luôn luôn muốn chiến thắng. Còn về điểm yếu thì lại khá nhiều: giao tiếp còn hạn chế, không đủ tự tin về năng lực của bản thân.</p>
+</section><section id="w3" style="--c:var(--c3)"><h4>2.3. Tuần 3: Hiểu về trái tim: Lý thuyết cốt lõi về nhận diện cảm xúc</h4>
+<p>Buổi học hôm nay đã đưa ra các lý thuyết cốt lõi về nhận diện cảm xúc. Cô giáo đã giới thiệu cho cả lớp “The healthy mind platter” là mô hình gồm 7 hoạt động tinh thần thiết yếu mỗi ngày giúp não bộ hoạt động tối ưu và duy trì sức khỏe tâm thần cân bằng, bao gồm: focus time (thời gian tập trung); play time (thời gian vui chơi); connecting time (thời gian kết nối); physical time (thời gian vận động thể chất); time in (thời gian hướng vào nội tâm); down time (thời gian nghỉ ngơi thả lỏng) và sleep time (thời gian ngủ). Khi nhìn vào chiếc đĩa này, em nhận ra bản thân đã có được play time, time in và down time. Thế nhưng em vẫn còn thiếu focus time, connecting time và đặc biệt là sleep time vì bản thân liên tục trì hoãn giấc ngủ. Hoạt động tiếp theo chính là “Tập thể dục cho tâm”. Giá trị cốt lõi của bài tập này chính là phát triển năng lực tâm trí (chú ý và tự chú ý). Đặc điểm của tư thế khi ngồi thiền yêu cầu phải (1) vững chãi, (2) thoải mái và (3) có mặt trọn vẹn trong hiện tại. Khi thực hành ngồi thiền, em nhận thấy bản thân mình chưa thực sự đáp ứng được tiêu chí “có mặt trọn vẹn trong hiện tại” vì tâm trí vẫn còn bị xao nhãng bởi nhiều vấn đề.</p>
+</section><section id="w4" style="--c:var(--c4)"><h4>2.4. Tuần 4: Ôm ấp trái tim: Lý thuyết cốt lõi về quản trị và chuyển hóa cảm xúc</h4>
+<p>Phần đầu của buổi học, em đã được tìm hiểu về các cách biểu hiện cảm xúc và các phương tiện biểu hiện cảm xúc, đó chính là “Bánh xe cảm xúc”. Khi được học về cách giải mã cảm xúc, em đã được làm quen với một lý thuyết trong tâm lý học: Lý thuyết Tảng băng trôi. Khi tìm hiểu sâu hơn về lý thuyết này, ở tầng sâu nhất của tảng băng chính là Fundamental Identity, em hiểu là cách chúng ta nhận diện về bản thân mình, và đó chính là khởi nguồn của những cảm xúc và hành vi được bộc lộ ra bên ngoài. Đến với phần tiếp theo của buổi học - Bản đồ của những bước chân, em đã được nhìn nhận lại cuốn nhật ký biết ơn của mình trong những ngày qua để tìm ra “vầng dương”, “trái tim”, hay “lá non” của mình. Hoạt động này khiến em nhận ra rằng: “À, hóa ra những thứ mình luôn cho là bình thường lại có thể thắp lửa cho tâm trạng của mình như thế.” Điều đó đã giúp em thêm trân trọng cuộc sống hơn rất nhiều so với trước đây. Cuối buổi học, khi được xem video về “Bài học về sự tức giận”, em như nhìn thấy chính bản thân mình ở cậu bé trong video - một cậu bé dễ nóng nảy phải học cách kiềm chế cơn giận dữ của mình bằng việc đóng những cây đinh lên hàng rào. Em nhận ra rằng những lời nói và hành động mình vô thức thốt ra lúc tức giận lại có một sức công phá rất lớn đến cảm xúc và tinh thần của đối phương, để lại những “vết sẹo” trong lòng họ như những vết đinh mãi hằn trên hàng rào. Bài học đã giúp em rút ra một thông điệp có ích, muốn hiểu được bản thân, trước hết chúng ta cần học cách ôm ấp trái tim mình.</p>
+</section><section id="w5" style="--c:var(--c5)"><h4>2.5. Tuần 5: Mắt thương nhìn cuộc đời: Lý thuyết cốt lõi về xây dựng năng lực thấu cảm với người khác thông qua việc nhìn sâu</h4>
+<p>Qua buổi học hôm nay, em đã được biết thêm về cách chuyển hóa cảm xúc. Quá trình chuyển hóa này bao gồm 3 bước: Ôm ấp cảm xúc - Tìm hiểu nguyên nhân - Tái cấu trúc. Tại bước Tái cấu trúc, em đã biết thêm hai khái niệm mới đó là Agent (sự tự chủ) kết hợp với Mindfulness (Khoảng lùi tĩnh lặng) giúp tạo nên Mindful response. Ngoài ra, buổi học còn có những hoạt động rất thú vị. Đầu tiên là hoạt động chia sẻ trái tim qua những lời nhắn nhủ trên những tờ note dễ thương, sau đó là hoạt động nói chuyện với các bạn cùng nhóm, mỗi người luân phiên chia sẻ một bức ảnh trong điện thoại với nhau và kể về nội dung của bức ảnh đó. Hoạt động này đã giúp em hồi tưởng lại những ký ức đẹp đẽ, giờ đây không chỉ cô đọng lại trong một bức ảnh, mà còn được khắc lại trong ký ức của mình. Em còn được biết thêm về các hiệu ứng tâm lý thú vị, như Horn effect và Similar to me. Khi nhìn lại bản thấy, em thấy mình cũng đã từng trải qua những hiệu ứng này và biết được rằng “Những gì chúng ta nhìn thấy không hẳn là sự thật”. Chúng ta cần phải học cách thấu cảm thực sự, nhìn cuộc sống bằng đủ ba con mắt: Mắt vật lý, mắt trí tuệ của bộ não, và mắt yêu thương của trái tim.</p>
+</section><section id="w6" style="--c:var(--c6)"><h4>2.6. Tuần 6: Lắng nghe với lòng từ ái: Lý thuyết cốt lõi về xây dựng năng lực thấu cảm với người khác thông qua việc lắng nghe sâu</h4>
+<p>Ở buổi học hôm nay, hoạt động Check-in đầu giờ: The emotional scale đã cho em một khoảng lặng để suy ngẫm về cảm xúc của bản thân trong buổi sáng sớm, cũng không có gì quá đặc biệt đã xảy ra nên em cho rằng cảm xúc của mình lúc đó là Average, không quá vui cũng không quá cáu giận. Sau đó, cô giáo đã giới thiệu với cả lớp chữ “Thính” trong tiếng Hán, và em cảm thấy rất thú vị khi nghe bạn Thành phân tích chữ “Thính”: bao gồm có bộ Khẩu và bộ Vương, em nhớ đại khái ý nghĩa của nó là “Người nói phải có người nghe”. Trước buổi học, em luôn nghĩ rằng “Nghe” và “Lắng nghe” là giống nhau, thế nhưng bài học hôm nay lại cho em một cái nhìn khác. “Nghe” và “Lắng nghe” thực chất là hai khái niệm khác nhau. “Nghe” là một quá trình sinh lý, phản xạ tự nhiên của con người, là hành động xem xét âm thanh, và người nghe sau khi nghe có thể phản ứng hoặc không. Thế nhưng “Lắng nghe” lại là một tiến trình tâm lý, một kỹ năng cần rèn luyện, mục đích hướng đến mong muốn, nhu cầu, cảm xúc của người nói và đòi hỏi có sự phản hồi từ người nghe. Sau khi được biết về những sự khác biệt to lớn này, em nhận ra rằng bản thân mình nhiều khi mới chỉ “Nghe” chứ chưa thực sự “Lắng nghe”. Em sẽ tận dụng quá trình học tập môn Trí tuệ cảm xúc này để rèn luyện kỹ năng “Lắng nghe” của mình.</p>
+</section><section id="w7" style="--c:var(--c7)"><h4>2.7. Tuần 7: Gửi tình thương cho nhau: Lý thuyết cốt lõi về xây dựng năng lực thấu cảm, yêu thương chính mình và trao yêu thương cho người khác</h4>
+<p>Buổi học hôm nay bắt đầu có chút khác biệt so với những buổi học trước. Cả lớp được thực hành xoay cơ cổ kết hợp với việc duy trì nhịp thở đều đặn. Em cảm thấy bài tập này rất phù hợp với bản thân mình, vì dạo gần đây trong lúc đùa vui với bạn em hay bị trẹo cổ, cổ rất cứng. Nhờ có bài tập này mà cổ của em đã được thư giãn một chút và thả lỏng hơn, tinh thần nhờ thế cũng được nâng cao hơn. Một hoạt động tiếp theo mà em cảm thấy khá thú vị đó là hoạt động “Gửi tình thương cho nhau”, khi các thành viên trong lớp cùng viết một lời nhắn vào trong tờ note và trao gửi một cách ngẫu nhiên cho các bạn còn lại. Đây là một hoạt động ý nghĩa khi lời nhắn từ tờ note có thể thực sự “chạm” đến cảm xúc của một ai đó, mặc dù em thấy lời nhắn được gửi đến em chưa thể làm được điều đó. Về phần lý thuyết, buổi học giới thiệu cho em biết “Thấu cảm” và 3 thành phần tạo nên thấu cảm, bao gồm: Cảm xúc, Lý trí, và Hành động. Cảm xúc chính là khả năng cảm nhận cảm xúc, chia sẻ cảm xúc với người kia. Lý trí là cảm nhận thế giới từ góc nhìn của người kia. Hành động chính là biểu đạt sự thấu cảm và hành động giúp đỡ người khác. Ba yếu tố này hợp lại sẽ giúp mình có thể quan sát mọi thứ xung quanh một cách trực quan hơn, từ đó rèn luyện khả năng thấu cảm. Ngoài ra, em còn được biết thêm về các điều kiện để thấu cảm:</p>
+<ul><li>Dừng lại, trì hoãn phán xét</li><li>Nhìn từ nhiều góc độ, tìm hiểu ngọn nguồn</li><li>Tôn trọng sự khác biệt, đón nhận người khác như họ vốn là</li><li>Từ tâm đến tâm</li><li>Cần thời gian, nỗ lực</li></ul>
+<p>Sau khi xem qua những dòng này, em nhận thấy bản thân vẫn chưa thực hiện đủ các điều kiện trên. Em vẫn còn sự phán xét chủ quan đối với người khác trước khi tiếp xúc với họ, và chưa thực sự đón nhận người khác như họ vốn là. Đây là điều mà em nhận thấy bản thân cần phải tự khắc phục để có thể hình thành năng lực thực sự thấu cảm với đối phương trong giao tiếp.</p>
+</section><section id="w8" style="--c:var(--c8)"><h4>2.8. Tuần 8: Tình thương đích thực: Lý thuyết cốt lõi về xây dựng tình yêu đích thực (lòng từ bi)</h4>
+<p>Buổi học hôm nay là buổi học đầu tiên của module 3: Hiểu sâu thương lớn. Trong buổi học, em đã được hướng dẫn “Các bước luyện tập thói quen Gương mặt rạng rỡ”. Các bước ấy bao gồm: (1) Dừng lại, thở; (2) Yêu thương vô điều kiện; (3) Nuôi dưỡng lòng từ bi. Buổi học đã đưa ra định nghĩa về “Lòng từ bi”, đó chính là quá trình đi từ tôi đến chúng tôi, tuy nhiên em vẫn thấy bản thân vẫn chưa thực sự hiểu được hết ba chữ ấy.</p>
+</section><section id="w9" style="--c:var(--c9)"><h4>2.9. Tuần 9: Ta thấy mình trong nhau: Lý thuyết cốt lõi về mối quan hệ tương quan giữa mình và mọi người, giữa mỗi người với cộng đồng và thế giới tự nhiên (Tương tức và Tương nhập, Nhất thể)</h4>
+<p>Đầu buổi học, cô giáo đã có một bài tập nho nhỏ cho cả lớp, đó chính là nhớ lại những món đồ của mình và nghĩ về ý nghĩa của chúng. Bài tập này đã giúp em nhớ về chiếc quạt điện do bà của bạn tặng cho em khi nghe tin em đỗ đại học. Khi đó em đã đến thăm nhà bà, và bà đã rất vui mừng khi biết em chọn ngành Sư phạm (vì bà cũng là một giáo viên). Lúc đó bà biết rằng em có ý định đi sắm sửa đồ dùng cho cuộc sống đại học, và bà đã tặng em một chiếc quạt điện coi như quà chúc mừng. Chiếc quạt ấy đã theo em xuống Hà Nội và đã “cứu sống” em trong những đêm hè nóng bức, khi điều hòa tại KTX còn bị hỏng. Ngoài ra, chiếc quạt ấy còn có công dụng như một chiếc đèn tích điện soi sáng giúp em học bài. Bài giảng còn đưa ra một số những nhận định em thấy rất ấn tượng: “Học cách nhìn khác, suy nghĩ khác về vạn vật” và “Con người là một tiểu vũ trụ trong vũ trụ lớn”. Khi được suy nghĩ về ông bà/bố mẹ trong ta, em nhận ra rằng em có ngoại hình giống mẹ, nhưng tính cách lại có phần giống bố. Điều đó cho thấy bản thân mình là tổ hợp tính cách của những người sinh ra mình.</p>
+</section><section id="w10" style="--c:var(--c10)"><h4>2.10. Tuần 10: Đi như một dòng sông: Lý thuyết cốt lõi về lối sống tỉnh thức (mindful living) khi hiểu được tính ngắn ngủi của vạn vật (Vô thường) để có thể sống thuận theo những quy luật tự nhiên (Tuỳ duyên)</h4>
+<p>Buổi hôm nay em đã được thực hành hoạt động mà em rất thích, đó chính là vẽ dòng sông của “tôi”. Dòng sông có nguồn, có những dòng nước trôi tượng trưng cho những sự kiện trong cuộc đời mình. Trên dòng sông ấy cũng sẽ có những tảng đá - là chướng ngại vật khiến chúng ta gặp khó khăn trên con đường thực hiện mục tiêu. Trên dòng sông của em, trước hết là có “Gia đình” - đó là nơi đã nuôi dưỡng tính cách và tâm hồn em, là bệ phóng luôn ủng hộ em thực hiện ước mơ. Tiếp theo là “Trường học”, nơi mang lại cho em những người bạn quý giá và những kiến thức bổ ích. Đây chính là nơi đã cho em vô vàn cơ hội được tham gia các cuộc thi giúp phát triển bản thân hơn rất nhiều. Tuy nhiên những tảng đá trên dòng sông ấy lại là những môn học khó nhằn (toán, vật lý …). Dù có cố gắng đến mấy em vẫn cảm thấy những môn học đó thật khó hiểu, và nhiều lần đạt điểm thấp đã ít nhiều gây ảnh hưởng đến học bạ và việc xét tuyển đại học, nên em đã lo lắng rất nhiều về những “tảng đá” ấy. Ngoài ra, buổi học còn giới thiệu hai khái niệm “Vô thường” và “Tùy duyên”. Vô thường là tính ngắn ngủi và khả biến của vạn vật. Còn tùy duyên là hoan hỉ chấp nhận những gì trong hiện tại, tạm ngưng tranh đấu và bình thản chờ đợi nhân duyên. Dù trước đây có được nghe qua, nhưng em chưa thực sự tìm hiểu về hai khái niệm này. Buổi học đã giúp em nắm được phần nào về bản chất của “Vô thường” và “Tùy duyên”.</p>
+</section><section id="w11" style="--c:var(--c11)"><h4>2.11. The Calm Cafe</h4>
+<p>Tiết học sáng nay bắt đầu không phải ở trong lớp học ấm áp như mọi khi, mà lại diễn ra ngoài trời, trong sân khoa Pháp. Cả lớp được cô tập hợp tại khoa Pháp và được yêu cầu đi bộ và chú ý vào những thay đổi trong cơ thể của mình. Lần đi bộ đầu tiên, em lựa chọn đi bộ một mình, em lựa chọn con đường khá ít người đi, đó là con đường dọc theo nhà để xe A6 và đi thẳng xuống, qua hội trường Vũ Đình Liên. Trên đường đi, thứ khiến em chú ý đầu tiên chính là những thay đổi trong khuôn viên khoa Pháp. Vì học kì này em không có môn học trong này, nên rất hiếm khi đi dạo trong đây. Chính vì thế mà em khá bất ngờ khi phát hiện ra có một vài bộ bàn ghế mới, to đẹp được đặt dưới tán cây bên trong đó. Em sẽ rủ một vài người bạn ra đó ngồi healing khi thời gian cho phép, còn hôm nay dù rất muốn ngồi thử nhưng em cảm thấy có bạn ngồi tâm sự cùng vẫn vui hơn là ngồi một mình. Lần đi bộ đầu tiên này còn khiến em nhận ra rằng khoa Pháp không chỉ đẹp mà còn rất ngoằn ngoèo như một mê cung, nếu ai vào lần đầu tiên sẽ rất khó tìm phòng học. Ở lần đi bộ thứ hai, cô giáo yêu cầu cả lớp tập trung hơn vào bước chân của mình, đi thật chậm rãi. Nhưng em cảm thấy việc tập trung vào bước chân rất khó và vẫn đi khá nhanh. Lần này em vẫn đi một mình, nhưng lại lựa chọn một con đường khác. Em có thấy một bác trai đang tập thể dục ở trong khoa Pháp, trông bác giống hệt bác hàng xóm ở quê của em nên em nhớ khá rõ. Sau đó em đi sâu vào bên trong, thấy có một chú nữa đang tưới nước cho bồn cây ở đó. Trước giờ em cứ nghĩ khoa Pháp chỉ có sinh viên và giảng viên, thế nhưng buổi đi dạo sáng này đã giúp em nhận ra rằng nơi đây còn là nơi sinh hoạt, sinh sống của người dân khu vực này, cũng là nơi làm việc của những người có nhiệm vụ chăm sóc và quản lý khuôn viên. Tổng kết lại, sau hai lần đi bộ, bàn chân của em có hơi đau do tối hôm trước đã đi dạo rất nhiều các con phố cổ Hà Nội nhân ngày Văn hóa Việt Nam. Vai của em cũng khả mỏi do vừa từ quê xuống phải đeo ba lô nặng. Nhưng cũng không sao hết vì em được ngắm nhìn vẻ đẹp của khuôn viên khoa Pháp.</p>
+</section><h2 id="p15">PHẦN II: CHIÊM NGHIỆM SAU KHÓA HỌC VÀ KẾ HOẠCH PHÁT TRIỂN</h2>
+<p>Nhìn lại 10 tuần học vừa qua, em thấy mình đã thay đổi theo một hướng tích cực hơn so với trước đây. Trước kia, em là người sống khá thực tế, ít khi dành thời gian để gọi tên cảm xúc của mình, và cũng không biết phản ứng thế nào cho phù hợp khi người khác chia sẻ với mình. Sau khóa học, em đã biết dừng lại một nhịp để nhìn vào cảm xúc của bản thân trước khi hành động. Nhờ “Bánh xe cảm xúc” và Lý thuyết Tảng băng trôi, em hiểu rằng đằng sau một cơn giận thường có những nhu cầu, những nỗi lo mà mình chưa gọi tên được. Hình ảnh cậu bé đóng đinh lên hàng rào trong video “Bài học về sự tức giận” vẫn còn đọng lại trong em, và mỗi khi nóng nảy, em lại tự nhắc mình rằng lời nói lúc tức giận có thể để lại những “vết đinh” trong lòng người khác.</p>
+<p>Một thay đổi nữa là em biết trân trọng những điều nhỏ bé hơn. Từ chiếc bình năng lượng, cuốn nhật ký biết ơn cho đến chiếc quạt điện bà tặng, em nhận ra những thứ mình vẫn cho là bình thường lại chính là nguồn năng lượng nâng đỡ tinh thần mình mỗi ngày. Một bữa cơm căn tin có món sườn hay một cuộc gọi cho mẹ và em gái cũng đủ làm một ngày của em trở nên đáng nhớ.</p>
+<p>Bài học em thấy tâm đắc nhất là sự khác biệt giữa “Nghe” và “Lắng nghe”. Trước đây em luôn nghĩ hai khái niệm này giống nhau, nhưng giờ em hiểu rằng lắng nghe là một kỹ năng cần rèn luyện, đòi hỏi mình hướng tới cảm xúc và nhu cầu của người nói, chứ không chỉ tiếp nhận âm thanh. Với một sinh viên Sư phạm như em, đây có lẽ là kỹ năng quan trọng bậc nhất, bởi sau này em sẽ phải lắng nghe học sinh của mình nhiều hơn là nói với các em.</p>
+<p>Bên cạnh đó, em cũng ấn tượng với câu “Những gì chúng ta nhìn thấy không hẳn là sự thật” và ba con mắt: mắt vật lý, mắt trí tuệ và mắt yêu thương của trái tim. Qua các hiệu ứng như Horn effect hay Similar to me, em nhận ra mình cũng từng đánh giá người khác khá nhanh chỉ dựa trên ấn tượng ban đầu. Đây là điều em muốn thay đổi nhất.</p>
+<p>Từ những điều trên, em xin đặt ra một số kế hoạch cụ thể cho bản thân: Về ngắn hạn, em sẽ cố gắng đi ngủ đúng giờ hơn và hạn chế dùng điện thoại trước khi ngủ để cải thiện sleep time. Em cũng sẽ duy trì cuốn nhật ký biết ơn, mỗi ngày ghi lại ít nhất một điều nhỏ khiến mình vui. Khi tức giận, em sẽ tập dừng lại, hít thở và dành cho mình một “khoảng lùi tĩnh lặng” trước khi phản ứng, để tạo nên một <i>mindful response</i> như đã học. Về dài hạn, em mong muốn mang những điều đã học vào nghề giáo viên của mình. Em muốn trở thành một người thầy biết lắng nghe, biết nhìn học sinh bằng “mắt yêu thương” và không vội vàng đánh giá các em. Em cũng muốn tiếp tục dùng thế mạnh của mình là học ngoại ngữ, cùng sự đồng cảm đã học được, để tạo ra một môi trường học tập nhẹ nhàng, nơi học sinh dám thể hiện bản thân.</p>
+<h2 id="p16">PHẦN III: LỜI KẾT &amp; CẢM ƠN</h2>
+<p>Môn học Trí tuệ cảm xúc và giao tiếp xã hội đã mang lại cho em nhiều điều hơn những gì em từng nghĩ. Ban đầu, em từng cho rằng mình không phù hợp với môn học này vì tính cách thiên về lý trí. Nhưng qua từng buổi học, em hiểu rằng ai cũng có thể học cách thấu hiểu bản thân và người khác, miễn là mình sẵn sàng nhìn lại và thay đổi. Em cũng mong khóa học sẽ có thêm những hoạt động và ví dụ thực tế để các lý thuyết dễ áp dụng hơn vào cuộc sống của sinh viên.</p>
+<p>Em xin gửi lời cảm ơn chân thành đến cô giáo, người đã dẫn dắt lớp qua những buổi học nhẹ nhàng và ý nghĩa, từ chiếc bình năng lượng, dòng sông của “tôi” cho đến buổi đi bộ ở The Calm Cafe. Em cũng xin cảm ơn các bạn trợ giảng đã quản lý và take care lớp rất tốt. Đặc biệt, em muốn cảm ơn những người bạn cùng nhóm: chị Mai Nhi, chị Hằng, Phương Linh, Phương Thảo, Châu Giang đã chia sẻ và lắng nghe em trong những buổi học. Cuối cùng, em xin cảm ơn gia đình, những người luôn là bệ phóng vững chắc để em tự tin theo đuổi ước mơ của mình.</p>
+<p>Em hy vọng những gì đã học sẽ theo em lâu dài, để em trở thành một sinh viên, và sau này là một người giáo viên, biết yêu thương chính mình và biết trao đi sự thấu hiểu cho người khác.</p></article>
+</div></main>
+<footer>Hà Diệu Anh · MSSV 25040006 · Khoa NN&amp;VH Anh · Đại học Ngoại ngữ, ĐHQGHN<br>Lớp học phần FLF1050-5 · Giảng viên Nguyễn Thị Chi</footer></div><div id="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh lớn"><button class="x" aria-label="Đóng">×</button><button class="pv" aria-label="Ảnh trước">‹</button><img alt=""><button class="nx" aria-label="Ảnh sau">›</button><div class="cap"></div></div>
+<script>
+/* leaf-print ground */
+(()=>{const l='<path id="l" d="M0 0C14-26 46-30 64 0C46 30 14 26 0 0Z"/>';const u=(x,y,r,s=1)=>`<use href="#l" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
+ const fl=(x,y)=>[0,60,120,180,240,300].map(a=>`<circle cx="${x+14*Math.cos(a*Math.PI/180)}" cy="${y+14*Math.sin(a*Math.PI/180)}" r="10"/>`).join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" fill="#fffcf3"><defs>${l}</defs>${u(20,40,-50)}${u(60,70,20,.8)}${u(130,30,70)}${u(190,90,-20,1.1)}${u(40,170,40)}${u(110,150,-70,.9)}${u(210,200,130)}${u(160,230,-110,.8)}${u(240,20,100,.7)}${fl(90,105)}${fl(200,160)}</svg>`;
+ document.body.style.setProperty('--leaf-img','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")')})();
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sc=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+const setHash=id=>{try{history.replaceState(null,'','#'+id)}catch(e){}};
+
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function filter(f){$$('#fch .chip').forEach(b=>b.setAttribute('aria-selected',b.dataset.f==f));const g=$('#nkg');
+ if(f=='all'){g.classList.remove('hide');$$('figure',g).forEach(x=>x.classList.remove('show'))}
+ else{g.classList.add('hide');$$('figure',g).forEach(x=>x.classList.toggle('show',x.dataset.w==f||(f=='9'&&x.dataset.w.startsWith('Tuần 9'))||(f=='10'&&x.dataset.w.includes('10'))))}}
+$$('#nkg figure').forEach(x=>{const m=x.dataset.w.match(/\d+/g);x.dataset.w=m.join(',')});
+function filter2(f){$$('#fch .chip').forEach(b=>b.setAttribute('aria-selected',b.dataset.f==f));const g=$('#nkg');g.classList.toggle('hide',f!='all');$$('figure',g).forEach(x=>x.classList.toggle('show',f!='all'&&x.dataset.w.split(',').includes(f)))}
+$$('#fch .chip').forEach(b=>b.onclick=()=>filter2(b.dataset.f));
+$$('.tile').forEach(a=>a.onclick=e=>{const w=a.dataset.week;if(w!='1'){e.preventDefault();filter2(w);$('#nk').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+$$('#cols button').forEach(b=>b.onclick=()=>{$$('#cols button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#nkg').style.setProperty('--cols',b.dataset.c)});
+/* lightbox */
+const lb=$('#lb'),li=$('img',lb);let list=[],cur=0,opener=null;
+function show(i){cur=(i+list.length)%list.length;const f=list[cur];const im=$('img',f);li.src=im.src;li.alt=im.alt;$('.cap',lb).textContent=$('figcaption span',f).textContent+' · '+$('figcaption small',f).textContent}
+function open(f){list=$$('figure.pg').filter(x=>x.offsetParent!==null);opener=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(list.indexOf(f));$('.x',lb).focus()}
+function close(){lb.hidden=true;document.body.style.overflow='';opener&&opener.focus()}
+$$('figure.pg .zoom').forEach(b=>b.onclick=()=>open(b.closest('figure')));
+$('.x',lb).onclick=close;$('.pv',lb).onclick=()=>show(cur-1);$('.nx',lb).onclick=()=>show(cur+1);
+lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+
+})();
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const links=$$('.stickynav a'),secs=links.map(a=>$(a.getAttribute('href')));
+$$('.stickynav a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+function spy(){if(document.getElementById('v2').hidden)return;const y=innerHeight*.3;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i});links.forEach((a,i)=>{a.classList.toggle('on',i==k)});const on=links[k];if(on&&on.scrollIntoView&&!spy.t){spy.t=1;const nav=$('.tocrow');nav.scrollTo({left:on.offsetLeft-nav.clientWidth/2+on.clientWidth/2,behavior:'auto'});setTimeout(()=>spy.t=0,250)}
+ const h=document.documentElement;$('#prog').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'}
+addEventListener('scroll',spy,{passive:true});spy();
+$$('#fs button').forEach(b=>b.onclick=()=>{$$('#fs button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#read').style.setProperty('--fs',b.dataset.s+'px')});
+
+})();
+
+const V=['v0','v1','v2'],HS=['','phan-1','phan-2'];
+function showView(n,keepScroll){V.forEach((id,i)=>{document.getElementById(id).hidden=i!=n});
+ document.querySelectorAll('#tabs a').forEach(a=>{if(+a.dataset.view==n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.getElementById('prog').style.display=n==2?'block':'none';
+ const nm=['Hành trình hiện diện','Nhật ký hiện diện','Chiêm nghiệm cuối khóa'];
+ if(!keepScroll)scrollTo({top:0,behavior:'auto'});
+ try{if(location.hash.slice(1)!==HS[n])history.replaceState(null,'',HS[n]?'#'+HS[n]:location.pathname+location.search)}catch(e){}
+ window.dispatchEvent(new Event('scroll'))}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
+ if(a.dataset.view!==undefined){e.preventDefault();showView(+a.dataset.view);return}
+ if(e.defaultPrevented)return;e.preventDefault();const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;
+ const v=t.closest('.view');if(v&&v.hidden)showView(V.indexOf(v.id),true);
+ setTimeout(()=>t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),0)});
+addEventListener('hashchange',()=>{const i=HS.indexOf(location.hash.slice(1));if(i>=0)showView(i)});
+showView(Math.max(0,HS.indexOf(location.hash.slice(1))),true);
+
+</script>
+
+</body>
+</html>
